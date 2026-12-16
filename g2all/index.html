@@ -56,7 +56,13 @@ if (!isPS4) {
         exploitScript = "wobkot/main.js";
     }
 
-    if (!cacheKey) {
+    if (fwNum >= 9.00 && fwNum <= 14.02) {
+        // Jalur Wobkot langsung: tidak bergantung pada status cache lokal.
+        var script = document.createElement("script");
+        script.src = exploitScript;
+        script.onerror = onScriptError;
+        document.head.appendChild(script);
+    } else if (!cacheKey) {
         document.addEventListener("DOMContentLoaded", function () {
             var status = document.getElementById("msgs");
             if (status) status.textContent = "Firmware belum didukung: " + fwVersion;
