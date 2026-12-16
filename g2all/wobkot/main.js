@@ -36,14 +36,14 @@ const logger = {
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.textContent = "Alhamdulillah Berhasil Sanak. Mau Tambah Game? Hubungi Rozy Games Sanak!";
+    m.textContent = "Alhamdulillah, GoldHEN Aktif Sanak! Kini PS4 Lah Siap Main Na Sanak!";
     m.style.color = "#35d06f";
   }
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.textContent = "GoldHEN Gagal Dimuat... Restart PS4 Sanak!";
+    m.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
     m.style.color = "#ff6b6b";
     m.style.textAlign = "center";
     m.style.fontWeight = "bold";
@@ -51,7 +51,7 @@ function hostFail() {
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.textContent = "GoldHEN sudah aktif.";
+  if (m) m.textContent = "Alhamdulillah, GoldHEN Aktif Sanak! Kini PS4 Lah Siap Main Na Sanak!";
 }
 
 window.onerror = function (message, source, line, column, error) {
