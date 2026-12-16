@@ -33,37 +33,43 @@ function onScriptError() {
     msgs.innerHTML = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
 }
 if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Halaman ini khusus PS4 dengan firmware 5.05 dan 7.00 sampai 14.02.";
+    document.addEventListener("DOMContentLoaded", function () {
+        var status = document.getElementById("msgs");
+        if (status) status.textContent = "Halaman ini khusus PS4 dengan firmware 5.05 dan 7.00 sampai 14.02.";
     });
 } else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            window.location.replace("cachewobkot.html");
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Firmware belum didukung: <span style="color:red;">' + fwVersion + '</span>';
-            });
-        }
+    var cacheKey = "";
+    var cachePage = "";
+    var exploitScript = "";
+
+    if (fwNum == 5.05 || fwNum == 5.07) {
+        cacheKey = "rozy_g2all_cache_505_2026-12-16-04";
+        cachePage = "cache505.html";
+        exploitScript = "505/exploit.js";
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+        cacheKey = "rozy_g2all_cache_700_2026-12-16-04";
+        cachePage = "cache700.html";
+        exploitScript = "700/alert.js";
+    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+        cacheKey = "rozy_g2all_cache_wobkot_2026-12-16-04";
+        cachePage = "cachewobkot.html";
+        exploitScript = "wobkot/main.js";
+    }
+
+    if (!cacheKey) {
+        document.addEventListener("DOMContentLoaded", function () {
+            var status = document.getElementById("msgs");
+            if (status) status.textContent = "Firmware belum didukung: " + fwVersion;
+        });
     } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
+        var cacheReady = false;
+        try { cacheReady = localStorage.getItem(cacheKey) === "ready"; } catch (e) {}
+        if (!cacheReady) {
+            window.location.replace(cachePage);
+        } else {
+            var script = document.createElement("script");
+            if (fwNum >= 7.00 && fwNum <= 8.52) script.type = "module";
+            script.src = exploitScript;
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
