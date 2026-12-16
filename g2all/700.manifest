@@ -1,7 +1,8 @@
 CACHE MANIFEST
-# ROZY GAMES CACHE VERSION 2026-12-16-04
-CACHE: 
+# ROZY GAMES CACHE VERSION 2026-12-16-06
+CACHE:
 ../style.css
+../img.jpg
 goldhen_2.4b18.14.bin
 index.html
 700/alert.js
@@ -32,5 +33,5 @@ index.html
 700/rop/800.js
 700/rop/850.js
 
-NETWORK: 
-* 
+NETWORK:
+*
