@@ -55,7 +55,8 @@
     }, false);
     appCache.addEventListener("error", showError, false);
 
-    if (appCache.status === appCache.IDLE) finishCache();
+    // Jangan menganggap status IDLE sebagai bukti unduhan baru selesai.
+    // Keberhasilan hanya diumumkan melalui event cached/noupdate/updateready.
 })();
 </script>
 </body>
