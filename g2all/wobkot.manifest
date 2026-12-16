@@ -1,17 +1,17 @@
 CACHE MANIFEST
-# ROZY GAMES CACHE VERSION 2026-12-16-02
+# ROZY GAMES CACHE VERSION 2026-12-16-03
 CACHE:
 ../style.css
 ../waves.svg
 goldhen_2.4b18.14.bin
 index.html
-wobkot\kernel.js
-wobkot\main.js
-wobkot\misc.js
-wobkot\userland.js
-wobkot\worker.js
-wobkot\ps4\afterglow.js
-wobkot\ps4\impl.js
+wobkot/kernel.js
+wobkot/main.js
+wobkot/misc.js
+wobkot/userland.js
+wobkot/worker.js
+wobkot/ps4/afterglow.js
+wobkot/ps4/impl.js
 
 NETWORK:
 *
