@@ -51,18 +51,13 @@ if (!isPS4) {
         cachePage = "cache700.html";
         exploitScript = "700/alert.js";
     } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-        // Jalur Wobkot dijalankan langsung seperti sebelum cache baru dipaksakan.
-        // Cache tetap tersedia terpisah, tetapi tidak menghalangi aktivasi GoldHEN.
+        // Firmware 9.00–14.02 memakai cache Wobkot sebelum exploit dijalankan.
+        cacheKey = "rozy_g2all_cache_wobkot_2026-12-16-06";
+        cachePage = "cachewobkot.html";
         exploitScript = "wobkot/main.js";
     }
 
-    if (fwNum >= 9.00 && fwNum <= 14.02) {
-        // Jalur Wobkot langsung: tidak bergantung pada status cache lokal.
-        var script = document.createElement("script");
-        script.src = exploitScript;
-        script.onerror = onScriptError;
-        document.head.appendChild(script);
-    } else if (!cacheKey) {
+    if (!cacheKey) {
         document.addEventListener("DOMContentLoaded", function () {
             var status = document.getElementById("msgs");
             if (status) status.textContent = "Firmware belum didukung: " + fwVersion;
