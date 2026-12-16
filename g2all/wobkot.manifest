@@ -1,7 +1,8 @@
 CACHE MANIFEST
-# ROZY GAMES CACHE VERSION 2026-12-16-05
+# ROZY GAMES CACHE VERSION 2026-12-16-06
 CACHE:
 ../style.css
+../img.jpg
 goldhen_2.4b18.14.bin
 index.html
 wobkot/kernel.js
