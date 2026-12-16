@@ -43,8 +43,10 @@ function hostOk() {
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.innerHTML = "Gagal memuat! Silakan mulai ulang konsol.";
-    m.style.color = "yellow";
+    m.textContent = "GoldHEN gagal diaktifkan, Sanak. Silakan restart PS4, lalu coba lagi.";
+    m.style.color = "#ff6b6b";
+    m.style.textAlign = "center";
+    m.style.fontWeight = "bold";
   }
 }
 function hostAlready() {
