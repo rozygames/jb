@@ -5,7 +5,6 @@ const logger = {
 
   init() {
     this.console = document.getElementById('console');
-    // Hide console completely. Enable with ?log=1
     if (!SHOW_LOG) {
       try {
         if (this.console) {
@@ -36,18 +35,21 @@ const logger = {
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+  if (m) {
+    m.textContent = "Alhamdulillah Berhasil Sanak. Mau Tambah Game? Hubungi Rozy Games Sanak!";
+    m.style.color = "#35d06f";
+  }
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.innerHTML = "Failed to Load! Restart Your Console ...";
+    m.innerHTML = "Gagal memuat! Silakan mulai ulang konsol.";
     m.style.color = "yellow";
   }
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN is Already Loaded ...";
+  if (m) m.textContent = "GoldHEN sudah aktif.";
 }
 
 window.onerror = function (message, source, line, column, error) {
