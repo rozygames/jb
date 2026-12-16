@@ -43,7 +43,7 @@ function hostOk() {
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.textContent = "GoldHEN gagal diaktifkan, Sanak. Silakan restart PS4, lalu coba lagi.";
+    m.textContent = "GoldHEN Gagal Dimuat... Restart PS4 Sanak!";
     m.style.color = "#ff6b6b";
     m.style.textAlign = "center";
     m.style.fontWeight = "bold";
