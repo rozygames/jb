@@ -14,7 +14,22 @@ var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
-window.onerror = function () {\n    var status = document.getElementById("msgs");\n    if (status) { status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek"; status.style.color = "#ff6b6b"; }\n    return true;\n};\nwindow.onunhandledrejection = function () {\n    var status = document.getElementById("msgs");\n    if (status) { status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek"; status.style.color = "#ff6b6b"; }\n};\nfunction onScriptError() {
+window.onerror = function () {
+    var status = document.getElementById("msgs");
+    if (status) {
+        status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
+        status.style.color = "#ff6b6b";
+    }
+    return true;
+};
+window.onunhandledrejection = function () {
+    var status = document.getElementById("msgs");
+    if (status) {
+        status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
+        status.style.color = "#ff6b6b";
+    }
+};
+function onScriptError() {
     msgs.innerHTML = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
 }
 if (!isPS4) {
