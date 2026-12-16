@@ -14,8 +14,8 @@ var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
-function onScriptError() {
-    msgs.innerHTML = "Konten tidak ditemukan! Hapus data browser, lalu pasang ulang cache.";
+window.onerror = function () {\n    var status = document.getElementById("msgs");\n    if (status) { status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek"; status.style.color = "#ff6b6b"; }\n    return true;\n};\nwindow.onunhandledrejection = function () {\n    var status = document.getElementById("msgs");\n    if (status) { status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek"; status.style.color = "#ff6b6b"; }\n};\nfunction onScriptError() {
+    msgs.innerHTML = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
 }
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
@@ -71,7 +71,7 @@ window.rozyGoldhenSuccessNotice = function () {
 <h1 id="pageTitle">ROZY GAMES • WEBKIT GOLDHEN PS4</h1>
 <hr id="pageRule">
 <br id="pageBreak">
-<h1 id="msgs" class="g2all-status">Memuat GoldHEN v2.4b18.14... Mohon Ditunggu Yo Sanak</h1>
+<h1 id="msgs" class="g2all-status">GoldHEN v2.4b18.14 Saba Banta Yo Sanak</h1>
 <h1 id="g2allCredits">Penghargaan untuk @_AlAzif, ChendoChap, @Kameleonre_, SiSTR0, Abc, dan seluruh pengembang komunitas.</h1>
 </body>
 </html>
