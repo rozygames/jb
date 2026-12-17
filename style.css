@@ -263,3 +263,34 @@ hr {
 
 
 .rozy-nav{position:fixed;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);width:min(96vw,1180px);display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;padding:9px 12px;background:rgba(2,12,27,.76);border:1px solid rgba(0,190,255,.42);border-radius:12px;box-shadow:0 5px 22px rgba(0,0,0,.42);backdrop-filter:blur(7px)}.rozy-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 11px;border:1px solid rgba(75,174,235,.38);border-radius:7px;color:#fff;background:rgba(4,48,83,.88);font:600 13px/1.25 "Segoe UI",Arial,sans-serif;text-decoration:none;white-space:nowrap}.rozy-nav a:hover{background:#0876c5;border-color:#55c9ff}.rozy-nav .nav-goldhen{background:linear-gradient(180deg,#c17b0b,#805006);border-color:#e0aa39;color:#fff}.firmware-panel{top:55%}@media(max-width:760px){.rozy-nav{bottom:7px;gap:5px;padding:7px;width:94vw}.rozy-nav a{font-size:10px;min-height:29px;padding:4px 7px}.firmware-panel{top:49%;width:94vw}.firmware-grid{max-height:33vh;overflow:auto;padding:3px}.firmware-grid .btn{min-width:42vw;width:42vw;font-size:13px;height:38px}.firmware-title{font-size:16px;margin-bottom:7px}}
+
+/* ROZY GAMES • tampilan utama khas Rozy, latar waves.svg tetap utuh */
+html,body.rozy-home{min-height:100%;height:100%;overflow-x:hidden;overflow-y:auto}
+body.rozy-home{background-color:#061426}
+body.rozy-home::before{background-image:url("waves.svg");background-position:center center;background-repeat:no-repeat;background-size:100% 100%;opacity:1}
+.rozy-menu{position:relative;z-index:3;width:min(900px,92vw);margin:0 auto;padding:0;top:54vh;transform:translateY(-8%);text-align:center}
+.rozy-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
+.rozy-link{position:relative;display:flex;min-height:76px;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:12px 10px;box-sizing:border-box;text-decoration:none;color:#f4fbff;background:linear-gradient(145deg,rgba(5,42,75,.94),rgba(3,19,39,.94));border:1px solid rgba(0,190,255,.72);border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.rozy-link::before{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;background:linear-gradient(90deg,transparent,#24d9ff,transparent)}
+.rozy-link:hover{transform:translateY(-3px);border-color:#6ceaff;box-shadow:0 0 18px rgba(0,190,255,.34),0 7px 18px rgba(0,0,0,.42)}
+.rozy-link-title{font-size:16px;font-weight:750;letter-spacing:.2px;text-shadow:0 1px 4px #001326}
+.rozy-link-note{font-size:11px;color:#a9d9ef;letter-spacing:.35px}
+.rozy-goldhen{min-height:72px;width:min(520px,100%);margin:0 auto;background:linear-gradient(135deg,rgba(120,22,38,.97),rgba(8,39,74,.98));border:1px solid #ff526c;box-shadow:0 0 20px rgba(0,145,255,.22),0 5px 18px rgba(0,0,0,.45)}
+.rozy-goldhen::before{background:linear-gradient(90deg,transparent,#ff7185,#26dfff,transparent)}
+.rozy-goldhen .rozy-link-title{font-size:19px;color:#fff}
+.rozy-goldhen .rozy-link-kicker{font-size:10px;letter-spacing:2px;color:#9deaff;font-weight:800}
+.rozy-goldhen .rozy-link-note{color:#ffd5dc}
+@media(max-width:760px){
+  .rozy-menu{top:53vh;width:92vw;transform:translateY(-4%);padding-bottom:18px}
+  .rozy-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+  .rozy-link{min-height:66px;padding:9px 6px;border-radius:8px}
+  .rozy-link-title{font-size:13px}
+  .rozy-link-note{font-size:9px}
+  .rozy-goldhen{min-height:66px}
+  .rozy-goldhen .rozy-link-title{font-size:16px}
+}
+@media(max-height:620px) and (min-width:761px){
+  .rozy-menu{top:48vh}
+  .rozy-menu-grid{gap:8px}
+  .rozy-link{min-height:58px;padding:8px}
+}
