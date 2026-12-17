@@ -54,27 +54,35 @@ if (!isPS4) {
         exploitScript = "wobkot/main.js";
     }
 
-    if (fwNum >= 9.00 && fwNum <= 14.02) {
-        // Pertahankan jalur G2All lama: jalankan Wobkot langsung.
-        // Cache offline tetap tersimpan, tetapi tidak menghalangi exploit.
-        var wobkotScript = document.createElement("script");
-        wobkotScript.src = exploitScript;
-        wobkotScript.onerror = onScriptError;
-        document.head.appendChild(wobkotScript);
-    } else if (!cacheKey) {
-        document.addEventListener("DOMContentLoaded", function () {
-            var status = document.getElementById("msgs");
-            if (status) status.textContent = "Firmware belum didukung: " + fwVersion;
-        });
-    } else {
-        var cacheReady = false;
-        try { cacheReady = localStorage.getItem(cacheKey) === "ready"; } catch (e) {}
-        if (!cacheReady) {
-            window.location.replace(cachePage);
+    // Samakan logika routing dengan GamerHack: status AppCache 0 berarti cache belum ada.
+    if (window.applicationCache && window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
         } else {
+            document.addEventListener("DOMContentLoaded", function () {
+                var status = document.getElementById("msgs");
+                if (status) status.textContent = "Firmware belum didukung: " + fwVersion;
+            });
+        }
+    } else {
+        if (fwNum == 5.05 || fwNum == 5.07) {
             var script = document.createElement("script");
-            if (fwNum >= 7.00 && fwNum <= 8.52) script.type = "module";
-            script.src = exploitScript;
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement("script");
+            script.type = "module";
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement("script");
+            script.src = "wobkot/main.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
