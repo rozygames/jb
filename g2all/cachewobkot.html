@@ -15,21 +15,35 @@
     var status = document.getElementById("msgs");
     var finished = false;
 
-    function finishCache() {
+    // Meniru alur cache GamerHack: setelah cache selesai, browser diminta ditutup
+    // melalui navigasi riwayat, lalu pengguna membuka kembali host.
+    try {
+        history.replaceState(null, null, "index.html");
+        var historyLength = history.length;
+        history.go(-historyLength);
+    } catch (e) {}
+
+    function showProgress(event) {
+        if (event && event.lengthComputable && event.total > 0) {
+            status.textContent = "Memasang Cache Offline Rozy Games: " +
+                Math.round(event.loaded / event.total * 100) + "%";
+        } else {
+            status.textContent = "Mengunduh cache offline Rozy Games...";
+        }
+    }
+
+    function cacheInstalled() {
         if (finished) return;
         finished = true;
-        try { localStorage.setItem("rozy_g2all_cache_wobkot_2026-12-16-06", "ready"); } catch (e) {}
         status.textContent = "Cache Rozy Games Berhasil Dipasang ✔";
         status.style.color = "#35d06f";
         setTimeout(function () {
-            status.textContent = "Cache siap. Membuka kembali WebKit Rozy Games...";
-            window.location.replace("index.html");
-        }, 1200);
+            status.textContent = "Cache berhasil Sanak! Tutup dan buka kembali browser PS4...";
+        }, 1500);
     }
 
-    function showError() {
-        if (finished) return;
-        status.textContent = "Gagal memasang cache. Periksa koneksi internet PS4 lalu muat ulang halaman ini.";
+    function cacheError() {
+        status.textContent = "Cache gagal dipasang Sanak. Periksa koneksi lalu buka ulang browser.";
         status.style.color = "#ff6b6b";
     }
 
@@ -40,23 +54,14 @@
     appCache.addEventListener("downloading", function () {
         status.textContent = "Mengunduh cache offline Rozy Games...";
     }, false);
-    appCache.addEventListener("progress", function (e) {
-        if (e.lengthComputable && e.total > 0) {
-            status.textContent = "Memasang Cache Offline Rozy Games: " + Math.round(e.loaded / e.total * 100) + "%";
-        } else {
-            status.textContent = "Mengunduh cache offline Rozy Games...";
-        }
-    }, false);
-    appCache.addEventListener("cached", finishCache, false);
-    appCache.addEventListener("noupdate", finishCache, false);
+    appCache.addEventListener("progress", showProgress, false);
+    appCache.addEventListener("cached", cacheInstalled, false);
     appCache.addEventListener("updateready", function () {
         try { appCache.swapCache(); } catch (e) {}
-        finishCache();
+        cacheInstalled();
     }, false);
-    appCache.addEventListener("error", showError, false);
-
-    // Jangan menganggap status IDLE sebagai bukti unduhan baru selesai.
-    // Keberhasilan hanya diumumkan melalui event cached/noupdate/updateready.
+    appCache.addEventListener("noupdate", cacheInstalled, false);
+    appCache.addEventListener("error", cacheError, false);
 })();
 </script>
 </body>
