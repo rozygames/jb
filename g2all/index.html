@@ -51,15 +51,19 @@ if (!isPS4) {
         cachePage = "cache700.html";
         exploitScript = "700/alert.js";
     } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-        // Jalur Wobkot dijalankan langsung; cache offline tetap tersedia terpisah.
         exploitScript = "wobkot/main.js";
     }
 
     if (fwNum >= 9.00 && fwNum <= 14.02) {
-        var directScript = document.createElement("script");
-        directScript.src = exploitScript;
-        directScript.onerror = onScriptError;
-        document.head.appendChild(directScript);
+        // Ikuti alur GamerHack: pasang cache hanya saat browser belum memiliki AppCache.
+        if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
+            window.location.replace("cachewobkot.html");
+        } else {
+            var wobkotScript = document.createElement("script");
+            wobkotScript.src = exploitScript;
+            wobkotScript.onerror = onScriptError;
+            document.head.appendChild(wobkotScript);
+        }
     } else if (!cacheKey) {
         document.addEventListener("DOMContentLoaded", function () {
             var status = document.getElementById("msgs");
