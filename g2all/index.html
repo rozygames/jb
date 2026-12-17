@@ -9,26 +9,11 @@
 <body>
 <script>
 var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var match = uaFull.match(/PlayStation 4[ /]([\\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
-window.onerror = function () {
-    var status = document.getElementById("msgs");
-    if (status) {
-        status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
-        status.style.color = "#ff6b6b";
-    }
-    return true;
-};
-window.onunhandledrejection = function () {
-    var status = document.getElementById("msgs");
-    if (status) {
-        status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
-        status.style.color = "#ff6b6b";
-    }
-};
 function onScriptError() {
     var status = document.getElementById("msgs");
     if (status) {
@@ -36,30 +21,14 @@ function onScriptError() {
         status.style.color = "#ff6b6b";
     }
 }
+
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", function () {
         var status = document.getElementById("msgs");
         if (status) status.textContent = "Halaman ini khusus PS4 dengan firmware 5.05 dan 7.00 sampai 14.02.";
     });
 } else {
-    var cacheKey = "";
-    var cachePage = "";
-    var exploitScript = "";
-
-    if (fwNum == 5.05 || fwNum == 5.07) {
-        cacheKey = "rozy_g2all_cache_505_2026-12-16-06";
-        cachePage = "cache505.html";
-        exploitScript = "505/exploit.js";
-    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-        cacheKey = "rozy_g2all_cache_700_2026-12-16-06";
-        cachePage = "cache700.html";
-        exploitScript = "700/alert.js";
-    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-        exploitScript = "wobkot/main.js";
-    }
-
-    // Samakan logika routing dengan GamerHack: status AppCache 0 berarti cache belum ada.
-    if (window.applicationCache && window.applicationCache.status == '0') {
+    if (window.applicationCache.status == '0') {
         if (fwNum == 5.05 || fwNum == 5.07) {
             window.location.replace("cache505.html");
         } else if (fwNum >= 7.00 && fwNum <= 8.52) {
@@ -74,37 +43,26 @@ if (!isPS4) {
         }
     } else {
         if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement("script");
+            var script = document.createElement('script');
             script.src = "505/exploit.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement("script");
-            script.type = "module";
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
             script.src = "700/alert.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement("script");
+        }
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
             script.src = "wobkot/main.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
     }
 }
-window.rozyGoldhenSuccessNotice = function () {
-    var status = document.getElementById("msgs") || document.getElementById("msg");
-    if (!status) return;
-    status.textContent = "Alhamdulillah, GoldHEN Aktif Sanak! Kini PS4 Lah Siap Main Na Sanak!";
-    status.style.color = "#35d06f";
-    status.style.textAlign = "center";
-    status.style.fontWeight = "bold";
-    status.style.backgroundColor = "rgba(0, 0, 0, 0.55)";
-    status.style.border = "2px solid #35c46a";
-    status.style.borderRadius = "10px";
-    status.style.padding = "12px 8px";
-    status.style.boxSizing = "border-box";
-};
 </script>
 <h1 id="pageTitle">ROZY GAMES • WEBKIT GOLDHEN PS4</h1>
 <hr id="pageRule">
