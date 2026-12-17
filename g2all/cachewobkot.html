@@ -7,62 +7,19 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<h1 id="pageTitle">ROZY GAMES • WEBKIT GOLDHEN PS4</h1>
-<h1 id="msgs" class="g2all-status">Memulai pemasangan cache offline...</h1>
-<p id="g2allCredits">KOTA SOLOK • SUMATRA BARAT</p>
 <script>
-(function () {
-    var status = document.getElementById("msgs");
-    var finished = false;
-
-    // Meniru alur cache GamerHack: setelah cache selesai, browser diminta ditutup
-    // melalui navigasi riwayat, lalu pengguna membuka kembali host.
-    try {
-        history.replaceState(null, null, "index.html");
-        var historyLength = history.length;
-        history.go(-historyLength);
-    } catch (e) {}
-
-    function showProgress(event) {
-        if (event && event.lengthComputable && event.total > 0) {
-            status.textContent = "Memasang Cache Offline Rozy Games: " +
-                Math.round(event.loaded / event.total * 100) + "%";
-        } else {
-            status.textContent = "Mengunduh cache offline Rozy Games...";
-        }
-    }
-
-    function cacheInstalled() {
-        if (finished) return;
-        finished = true;
-        status.textContent = "Cache Rozy Games Berhasil Dipasang ✔";
-        status.style.color = "#35d06f";
-        setTimeout(function () {
-            status.textContent = "Cache berhasil Sanak! Tutup dan buka kembali browser PS4...";
-        }, 1500);
-    }
-
-    function cacheError() {
-        status.textContent = "Cache gagal dipasang Sanak. Periksa koneksi lalu buka ulang browser.";
-        status.style.color = "#ff6b6b";
-    }
-
-    var appCache = window.applicationCache;
-    appCache.addEventListener("checking", function () {
-        status.textContent = "Memeriksa cache Rozy Games...";
-    }, false);
-    appCache.addEventListener("downloading", function () {
-        status.textContent = "Mengunduh cache offline Rozy Games...";
-    }, false);
-    appCache.addEventListener("progress", showProgress, false);
-    appCache.addEventListener("cached", cacheInstalled, false);
-    appCache.addEventListener("updateready", function () {
-        try { appCache.swapCache(); } catch (e) {}
-        cacheInstalled();
-    }, false);
-    appCache.addEventListener("noupdate", cacheInstalled, false);
-    appCache.addEventListener("error", cacheError, false);
-})();
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Memasang Cache Offline Rozy Games: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Rozy Games Berhasil Dipasang ✔";setTimeout(function(){window.msgs.innerHTML="Cache berhasil Sanak! Tutup dan buka kembali browser PS4...";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Cache gagal dipasang Sanak. Tutup lalu buka kembali browser PS4." ;};
 </script>
+<h1 id="pageTitle">ROZY GAMES • WEBKIT GOLDHEN PS4</h1>
+<hr id="pageRule">
+<br id="pageBreak">
+<h1 id="msgs" class="g2all-status">Memulai pemasangan cache offline...</h1>
+<h1 id="g2allCredits">KOTA SOLOK • SUMATRA BARAT</h1>
 </body>
 </html>
