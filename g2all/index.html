@@ -55,15 +55,12 @@ if (!isPS4) {
     }
 
     if (fwNum >= 9.00 && fwNum <= 14.02) {
-        // Ikuti alur GamerHack: pasang cache hanya saat browser belum memiliki AppCache.
-        if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
-            window.location.replace("cachewobkot.html");
-        } else {
-            var wobkotScript = document.createElement("script");
-            wobkotScript.src = exploitScript;
-            wobkotScript.onerror = onScriptError;
-            document.head.appendChild(wobkotScript);
-        }
+        // Pertahankan jalur G2All lama: jalankan Wobkot langsung.
+        // Cache offline tetap tersimpan, tetapi tidak menghalangi exploit.
+        var wobkotScript = document.createElement("script");
+        wobkotScript.src = exploitScript;
+        wobkotScript.onerror = onScriptError;
+        document.head.appendChild(wobkotScript);
     } else if (!cacheKey) {
         document.addEventListener("DOMContentLoaded", function () {
             var status = document.getElementById("msgs");
