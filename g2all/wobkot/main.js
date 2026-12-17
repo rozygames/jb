@@ -36,18 +36,18 @@ const logger = {
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) { m.textContent = "Alhamdulillah Berhasil Sanak. Mau Tambah Game? Hubungi Rozy Games Sanak!"; m.style.color = "#35d06f"; }
+  if (m) m.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
-    m.style.color = "#ff6b6b";
+    m.innerHTML = "Failed to Load! Restart Your Console ...";
+    m.style.color = "yellow";
   }
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.textContent = "Alhamdulillah Berhasil Sanak. Mau Tambah Game? Hubungi Rozy Games Sanak!";
+  if (m) m.innerHTML = "GoldHEN is Already Loaded ...";
 }
 
 window.onerror = function (message, source, line, column, error) {
