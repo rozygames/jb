@@ -30,7 +30,11 @@ window.onunhandledrejection = function () {
     }
 };
 function onScriptError() {
-    msgs.innerHTML = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
+    var status = document.getElementById("msgs");
+    if (status) {
+        status.textContent = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
+        status.style.color = "#ff6b6b";
+    }
 }
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", function () {
