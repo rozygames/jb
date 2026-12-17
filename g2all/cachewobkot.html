@@ -8,11 +8,11 @@
 <script>
 history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
 function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Memasang Cache Offline Rozy Games: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Rozy Games Berhasil Dipasang ✔";setTimeout(function(){window.msgs.innerHTML="Cache berhasil Sanak! Tutup dan buka kembali browser PS4...";},1500);}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Berhasil Dipasang! ✔";setTimeout(function(){window.msgs.innerHTML="Tutup dan Buka Kembali Browser PS4.";},1500);}
 window.applicationCache.addEventListener("progress",DLProgress,false);
 window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Cache gagal dipasang Sanak. Tutup lalu buka kembali browser PS4.";};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Cache Gagal Dipasang! Restart Browser PS4.";};
 </script>
 <h1>ROZY GAMES • GOLDHEN MULTI FW KLICK 1X</h1>
 <hr>
