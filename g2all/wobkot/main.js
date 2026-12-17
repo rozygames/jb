@@ -36,18 +36,18 @@ const logger = {
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "Alhamdulillah, GoldHEN Aktif Sanak! Kini PS4 Lah Siap Main Na Sanak!";
+  if (m) m.innerHTML = "Alhamdulillah! GoldHEN Aktif Sanak!";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.innerHTML = "Goldhen Gagal Aktif Sanak!! Biaso Du Sanak Restart Sajo PS4 Liek";
+    m.innerHTML = "GoldHEN Gagal Sanak! Restart PS4.";
     m.style.color = "yellow";
   }
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "Alhamdulillah, GoldHEN Lah Aktif Sanak! PS4 Siap Main.";
+  if (m) m.innerHTML = "GoldHEN Lah Aktif Sanak!";
 }
 
 window.onerror = function (message, source, line, column, error) {
