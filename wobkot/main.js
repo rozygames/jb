@@ -46,7 +46,7 @@ function hostOk() {
 function hostFail() {
   var m = getMsgEl();
   if (m) {
-    m.innerHTML = "Gagal loading! Tahan Tombol PS > Power > Restart PS4";
+    m.innerHTML = "Gagal Memuat! Di Tahan Tombol PS > Power > Restart PS4";
     m.style.color = "yellow";
   }
 }
