@@ -40,7 +40,7 @@ function getMsgEl() {
 
 function hostOk() {
   var m = getMsgEl();
-  if (m) m.innerHTML = "Berhasil! Tekan Tombol PS untuk keluar.";
+  if (m) m.innerHTML = "Berhasil! Takan Tombol PS Bia Kalua Sanak.";
 }
 
 function hostFail() {
@@ -58,7 +58,7 @@ function hostAlready() {
 
 function hostFanOk() {
   var m = getMsgEl();
-  if (m) m.innerHTML = "Fan Control Aktif, Tekan Tombol PS untuk keluar.";
+  if (m) m.innerHTML = "Fan Control Aktif, Takan Tombol PS Bia Kalua Sanak.";
 }
 
 function getWobkotBase() {
