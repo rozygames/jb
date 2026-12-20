@@ -15,7 +15,7 @@ history.replaceState(null,null,"index.html");
 var histlength=history.length;if(histlength>1)history.go(-(histlength-1));
 var msgs=document.getElementById("msgs");
 function DLProgress(e){if(e.lengthComputable&&e.total>0)msgs.innerHTML="Install Offline Cache: "+Math.round((e.loaded/e.total)*100)+"%";else msgs.innerHTML="Install Offline Cache...";}
-function DisplayCacheProgress(){msgs.innerHTML="Cache Berhasil diinstall ✔";setTimeout(function(){msgs.innerHTML="Tekan Tombol PS dan buka kembali Internet Browser";},1500);}
+function DisplayCacheProgress(){msgs.innerHTML="Cache Berhasil diinstall ✔";setTimeout(function(){msgs.innerHTML="Takan Tombol PS habis tu baliak ka Internet Browser Sanak";},1500);}
 if(window.applicationCache){
  window.applicationCache.addEventListener("progress",DLProgress,false);
  window.applicationCache.addEventListener("cached",DisplayCacheProgress,false);
