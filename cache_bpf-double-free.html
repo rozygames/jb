@@ -16,7 +16,7 @@ function DisplayCacheProgress(){window.msgs.innerHTML="Cache Berhasil diinstall 
 window.applicationCache.addEventListener("progress",DLProgress,false);
 window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Install Cache! - Tekan OPTIONS > Settings > Clear Website Data";};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Gagal Install Cache! - Takan OPTIONS > Settings > Clear Website Data";};
 </script>
 <h1 id=msgs style="font-size: 30px;margin-top: 65px;margin-bottom: 455px;">Mulai menginstall cache...</h1>
 <br>
