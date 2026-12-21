@@ -625,27 +625,17 @@ async function kernel_main() {
     try {
       const su = fn.setuid.invoke(0);
       if (su === 0) {
-        logger.info('Already jailbroken -- loading fan.bin');
+        logger.info('Already jailbroken -- skip exploit');
         if (typeof hostAlready === 'function') hostAlready();
-        if (typeof load_fan_bin === 'function') {
-          await load_fan_bin();
-        } else if (typeof run_bin === 'function' && typeof getBinBase === 'function') {
-          await run_bin(getBinBase() + 'fan.bin');
-        } else {
-          throw new Error('load_fan_bin is not available');
-        }
-        if (typeof hostFanOk === 'function') hostFanOk();
         return;
       }
-    } catch (eProbe) {
-      logger.error((eProbe && eProbe.message) || String(eProbe));
-      if (typeof hostFail === 'function') hostFail();
-      return;
-    }
+    } catch (eProbe) {}
 
     await exploit();
 
     find_all_proc();
+								   
+				
 
     // Avoid reapplying if already done
     if (fn.setuid.invoke(0) === -1) {
