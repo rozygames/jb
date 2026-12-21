@@ -154,24 +154,17 @@ async function post_jailbreak() {
   await load_bin();
 }
 
-function getBinBase() {
-  if (typeof WOBKOT_BASE === 'string' && WOBKOT_BASE.endsWith('wobkot/')) {
-    return WOBKOT_BASE.slice(0, -'wobkot/'.length);
-  }
-  return '';
-}
-
-async function run_bin(binPath) {
-  const bin_u8 = await load_file(binPath);
+async function load_bin() {
+  const bin_u8 = await load_file('goldhen_2.4b19.bin');
 
   const size = bin_u8.length.alignUp(PAGE_SIZE);
   const prot = PROT_READ | PROT_WRITE | PROT_EXEC;
   const flags = MAP_PRIVATE | MAP_ANONYMOUS;
 
   const entry_addr = fn.mmap.invoke(0, size, prot, flags, -1, 0);
-  logger.debug(`entry_addr (${binPath}): ${entry_addr}`);
+  logger.debug(`entry_addr: ${entry_addr}`);
   if (entry_addr.eq(-1)) {
-    throw new SyscallError(`Unable to map memory with size ${size} for ${binPath} !!`);
+    throw new SyscallError(`Unable to map memory with size ${size} !!`);
   }
 
   mem.copy(entry_addr, bin_u8.buffer.data(), bin_u8.length);
@@ -179,34 +172,25 @@ async function run_bin(binPath) {
   const pthread_addr_addr = mem.alloc(8);
 
   if (fn.pthread_create.invoke(pthread_addr_addr, 0, entry_addr, 0)) {
-    throw new Error(`Unable to create bin thread for ${binPath} !!`);
+    throw new Error('Unable to create bin thread !!');
   }
 
   const pthread_addr = arw.view(pthread_addr_addr).getBInt(0, true);
   const pthread_id = arw.view(pthread_addr).getBInt(0, true);
 
-  logger.info(`Created bin thread with id ${pthread_id} for ${binPath} !!`);
+  logger.info(`Created bin thread with id ${pthread_id} !!`);
 
   const ret_addr = mem.alloc(8);
 
   if (fn.pthread_join.invoke(pthread_addr, ret_addr)) {
-    throw new Error(`Unable to join thread ${pthread_id} for ${binPath} !!`);
+    throw new Error(`Unable to join thread ${pthread_id} !!`);
   }
 
   const ret = arw.view(ret_addr).getInt32(0, true);
 
-  logger.info(`${binPath} returned ${ret} !!`);
+  logger.info(`bin returned ${ret} !!`);
 
-  mem.free(ret_addr);
   mem.free(pthread_addr_addr);
-}
-
-async function load_bin() {
-  await run_bin(getBinBase() + 'goldhen.bin');
-}
-
-async function load_fan_bin() {
-  await run_bin(getBinBase() + 'fan.bin');
 }
 
 const impl_map = {
