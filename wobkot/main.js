@@ -61,20 +61,6 @@ function hostFanOk() {
   if (m) m.innerHTML = "Fan Control Aktif, Takan Tombol PS Bia Kalua Sanak.";
 }
 
-function getWobkotBase() {
-  var scripts = document.getElementsByTagName('script');
-  for (var i = scripts.length - 1; i >= 0; i--) {
-    var src = scripts[i].getAttribute('src') || '';
-    if (src.indexOf('main.js') !== -1) {
-      var idx = src.lastIndexOf('/');
-      return idx !== -1 ? src.slice(0, idx + 1) : '';
-    }
-  }
-  return 'wobkot/';
-}
-
-var WOBKOT_BASE = getWobkotBase();
-
 window.onerror = function (message, source, line, column, error) {
   var msg = message;
   if (error && error.stack) msg += '\n' + error.stack;
@@ -116,25 +102,25 @@ async function load_file(src) {
 async function main() {
   try {
     await new Promise(function (r) { setTimeout(r, 100); });
-    await load_script(WOBKOT_BASE + 'misc.js');
+    await load_script('wobkot/misc.js');
 
     version.init();
 
     switch (version.console) {
       case 4:
-        await load_script(WOBKOT_BASE + 'ps4/impl.js');
+        await load_script('wobkot/ps4/impl.js');
         break;
       case 5:
-        await load_script(WOBKOT_BASE + 'ps5/impl.js');
+        await load_script('wobkot/ps5/impl.js');
         break;
       default:
         throw new Error('Unsupported console ' + version.console);
     }
 
-    await load_script(WOBKOT_BASE + 'userland.js');
+    await load_script('wobkot/userland.js');
     await userland_main();
 
-    await load_script(WOBKOT_BASE + 'kernel.js');
+    await load_script('wobkot/kernel.js');
     await kernel_main();
   } catch (e) {
     logger.error((e && e.message) || String(e));
